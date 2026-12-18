@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Check,
   ChevronRight,
-  Download,
   ExternalLink,
   Gamepad2,
   Github,
@@ -47,16 +46,16 @@ type Project = {
 const games: Game[] = [
   {
     title: 'City Runaway Kid',
-    subtitle: 'A quiet world at the edge of the light.',
-    description: 'A story-rich exploration game about the strange things we carry home from the dark.',
-    genre: 'Narrative adventure',
+    subtitle: 'a run towards your freedom.',
+    description: 'ed up with endless chores, a kid runs away from home and into the city. Keep running, dodge everything in your path, and see how far freedom can take you.',
+    genre: 'Endless Runner',
     engine: 'Unity',
-    status: 'In development',
-    year: '2025 — now',
+    status: 'Complete',
+    year: '2025',
     image: 'https://images.pexels.com/photos/7773745/pexels-photo-7773745.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     accent: 'violet',
-    downloadUrl: '',
-    features: ['Atmospheric exploration', 'Choice-driven story', 'Handcrafted soundscapes'],
+    downloadUrl: 'https://wakeytongting.itch.io/le-gamin-en-cavalethe-runaway-kid',
+    features: ['Endless runner gameplay', 'Dodge obstacles through the city', 'Chase a high score'],
   },
   {
     title: 'Signal / Noise',
@@ -84,7 +83,7 @@ const games: Game[] = [
     downloadUrl: '',
     features: ['One-button controls', 'Score-chasing loops', 'Original chip soundtrack'],
   },
-   {
+  {
     title: 'Soft Reset',
     subtitle: 'Some loops are worth keeping.',
     description: 'A tiny arcade meditation on rhythm, repetition, and the joy of getting one more try.',
@@ -97,7 +96,7 @@ const games: Game[] = [
     downloadUrl: '',
     features: ['One-button controls', 'Score-chasing loops', 'Original chip soundtrack'],
   },
-   {
+  {
     title: 'Soft Reset',
     subtitle: 'Some loops are worth keeping.',
     description: 'A tiny arcade meditation on rhythm, repetition, and the joy of getting one more try.',
@@ -236,7 +235,6 @@ function App() {
               <div className="tag-row"><span>{games[0].engine}</span><span>{games[0].status}</span></div>
               <div className="featured-actions">
                 <button className="outline-button" type="button" onClick={() => setSelectedGame(games[0])}>View game details <ChevronRight size={16} /></button>
-                {games[0].downloadUrl && <a className="download-inline" href={games[0].downloadUrl} download><Download size={14} /> Download build</a>}
               </div>
               <div className="featured-footnote"><Sparkles size={14} /> A game about the light we leave behind.</div>
             </div>
@@ -259,7 +257,6 @@ function App() {
                     <span>{game.engine} / {game.status}</span>
                     <div className="card-footer-actions">
                       <button type="button" onClick={() => setSelectedGame(game)}>View details <ChevronRight size={14} /></button>
-                      {game.downloadUrl && <a href={game.downloadUrl} download aria-label={`Download ${game.title}`}><Download size={14} /></a>}
                     </div>
                   </div>
                 </div>
@@ -310,7 +307,25 @@ function App() {
       <footer className="site-footer section-wrap"><span>© 2025 Mara Vale</span><span>Made somewhere between here and the next world <Zap size={13} /></span><a href="#top">Back to top <ArrowUpRight size={13} /></a></footer>
 
       {/* GAME DETAIL WINDOW: opens when a visitor clicks View details on a game. */}
-      {selectedGame && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedGame(null); }}><div className="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-modal-title"><button className="modal-close" type="button" onClick={() => setSelectedGame(null)} aria-label="Close game details"><X size={19} /></button><div className="modal-image"><img src={selectedGame.image} alt={`${selectedGame.title} atmosphere`} /><span>{selectedGame.status}</span></div><div className="modal-content"><div className="game-meta"><span>{selectedGame.genre}</span><span>{selectedGame.engine} / {selectedGame.year}</span></div><h2 id="game-modal-title">{selectedGame.title}</h2><p className="game-subtitle">{selectedGame.subtitle}</p><p>{selectedGame.description}</p><div className="modal-features">{selectedGame.features.map((feature) => <span key={feature}><Check size={14} /> {feature}</span>)}</div><div className="modal-actions"><button className="button button-primary" type="button" onClick={() => setSelectedGame(null)}>Got it <ArrowUpRight size={15} /></button>{selectedGame.downloadUrl ? <a className="button button-primary" href={selectedGame.downloadUrl} download><Download size={15} /> Download build</a> : <span><Play size={14} /> More soon</span>}</div></div></div></div>}
+      {selectedGame && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedGame(null); }}>
+          <div className="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
+            <button className="modal-close" type="button" onClick={() => setSelectedGame(null)} aria-label="Close game details"><X size={19} /></button>
+            <div className="modal-image"><img src={selectedGame.image} alt={`${selectedGame.title} atmosphere`} /><span>{selectedGame.status}</span></div>
+            <div className="modal-content">
+              <div className="game-meta"><span>{selectedGame.genre}</span><span>{selectedGame.engine} / {selectedGame.year}</span></div>
+              <h2 id="game-modal-title">{selectedGame.title}</h2>
+              <p className="game-subtitle">{selectedGame.subtitle}</p>
+              <p>{selectedGame.description}</p>
+              <div className="modal-features">{selectedGame.features.map((feature) => <span key={feature}><Check size={14} /> {feature}</span>)}</div>
+              <div className="modal-actions">
+                <button className="button button-primary" type="button" onClick={() => setSelectedGame(null)}>Got it <ArrowUpRight size={15} /></button>
+                {selectedGame.downloadUrl ? <a className="button button-primary" href={selectedGame.downloadUrl} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Play on itch.io</a> : <span><Play size={14} /> More soon</span>}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
